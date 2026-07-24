@@ -53,7 +53,7 @@ Customers whose *first* order arrived late returned at a **2.51%** rate, vs **3.
 
 ## Dashboard Preview
 
-![Dashboard Preview](dashboard_preview.png)
+![Dashboard Preview](Olist_E-Commerce_Dashboard.png)
 
 ---
 
