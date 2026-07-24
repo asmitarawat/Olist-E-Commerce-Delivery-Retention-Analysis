@@ -1,0 +1,94 @@
+Project: Olist E-Commerce Performance Analysis
+Positioning: Data Analyst portfolio piece — SQL-driven business analysis + Power BI dashboard + written recommendations. No models, no predictions — everything here is describing, segmenting, and explaining what already happened, which is the core DA skill set.
+
+Phase 0 — Setup ✅ (you're basically done)
+
+Python + Jupyter environment
+CSVs loaded into SQLite (olist.db)
+Schema sanity check (row counts, column types)
+
+Deliverable: working 01_load_and_explore.ipynb
+
+Phase 1 — Schema Literacy (Module 1, continued)
+What we do:
+
+Draw out the ERD (entity relationship diagram) by hand/tool — which tables connect via which keys
+Identify the "grain" of each table (what does one row mean in orders vs order_items vs reviews)
+Resolve the customer_id vs customer_unique_id question properly
+
+Why it matters: every join, every wrong number, every double-counted row in this project traces back to not understanding grain. This is the #1 thing that separates people who "know SQL syntax" from people who can actually analyze data.
+Deliverable: a simple diagram (can be hand-drawn/Excalidraw) + your own written note on what each table's grain is
+
+Phase 2 — Core SQL: Filtering, Joins, Aggregation
+What we do:
+
+Basic joins: orders + customers + order_items
+GROUP BY + HAVING for city/state-level aggregation
+First real business question: "Which cities/states have the worst on-time delivery %?"
+
+Compare order_delivered_customer_date vs order_estimated_delivery_date
+
+
+
+Deliverable: a working query + a ranked table of cities by delivery performance, saved as a CSV export
+
+Phase 3 — CTEs (your identified weak spot #1)
+What we do:
+
+Why CTEs exist (readability, breaking multi-step logic apart, avoiding repeated subqueries)
+Rebuild the delivery-delay query using a CTE structure instead of nested subqueries
+Second business question: "Which product categories generate the most review complaints, and is it correlated with delivery delay?"
+
+Deliverable: delay + complaints query, CTE-structured, with inline comments explaining each step
+
+Phase 4 — Window Functions (your identified weak spot #2)
+
+What we do:
+
+ROW_NUMBER(), RANK(), LAG()/LEAD(), running totals
+Detect repeat customers properly using customer_unique_id (this is where that earlier flag pays off)
+Third business question: "What's the month-over-month order growth trend, and what % of customers are repeat buyers?"
+
+Deliverable: repeat-purchase query + a monthly trend query, both using window functions
+
+Phase 5 — Manual RFM Segmentation
+What we do:
+
+Recency, Frequency, Monetary value — calculated with pure SQL (CASE WHEN scoring), no clustering algorithms
+Segment customers into labels: Champions, Loyal, At Risk, Lost, New
+This is the part that most tempts people into "let's just use KMeans" — we deliberately don't, because that crosses into DS. Doing this with CASE logic and business-defined thresholds is exactly what a DA does day-to-day.
+
+Deliverable: a customer_segments table/view with every customer tagged
+
+Phase 6 — Cohort-Style Analysis
+What we do:
+
+Tie Phase 2's delivery delay findings to Phase 4's repeat-purchase data
+Business question: "Do customers who experience a late delivery come back and buy again?"
+
+Deliverable: one clear finding — a number/percentage that's genuinely interesting (this is often the single stat that anchors your whole write-up)
+
+Phase 7 — Power BI Dashboard
+What we do:
+
+Export your final SQL views/tables (CSV or direct connection)
+Build 3-4 dashboard pages:
+
+Delivery performance by region
+Category-level complaints & review scores
+Customer segments (RFM) breakdown
+Repeat purchase / cohort view
+
+
+DAX only where genuinely needed (measures, not modeling)
+
+Deliverable: a .pbix file + exported screenshots/GIF for your portfolio
+
+Phase 8 — Insight Write-Up & Resume Packaging
+What we do:
+
+A one-page written summary: 3-4 findings, each with "so what" framed as a business recommendation
+Resume bullet points using DA-appropriate verbs (identified, segmented, quantified, visualized — not predicted/trained)
+GitHub repo README tying it all together
+
+Deliverable: README.md + one-pager PDF + updated resume bullets
